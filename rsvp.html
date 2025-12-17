@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSVP - Undangan Pernikahan</title>
+    <link href="src/output.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #faf5ff; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 16px 24px;
+        }
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 12px 24px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .nav-brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        .nav-brand-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-link {
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active { color: #8b5cf6; }
+        .nav-btn {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .mobile-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            background: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 80px;
+            left: 16px;
+            right: 16px;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        .mobile-menu.active { display: block; }
+        .mobile-menu a {
+            display: block;
+            padding: 12px 16px;
+            color: #1e293b;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+        .mobile-menu a:hover { background: #f1f5f9; }
+        
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .mobile-toggle { display: flex; align-items: center; justify-content: center; }
+        }
+        
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            padding: 140px 24px 80px;
+            text-align: center;
+            color: white;
+        }
+        .hero-label {
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 6vw, 52px);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .hero-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* Content */
+        .content {
+            max-width: 900px;
+            margin: -40px auto 0;
+            padding: 0 24px 80px;
+            position: relative;
+            z-index: 10;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .content-grid { grid-template-columns: 2fr 1fr; }
+        }
+        
+        /* Card */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #1e293b;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #8b5cf6;
+        }
+        .form-select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 14px;
+            font-family: inherit;
+            background: white;
+            cursor: pointer;
+        }
+        .form-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+        }
+        .form-textarea:focus {
+            outline: none;
+            border-color: #8b5cf6;
+        }
+        
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            gap: 12px;
+        }
+        .radio-item {
+            flex: 1;
+        }
+        .radio-item input {
+            display: none;
+        }
+        .radio-label {
+            display: block;
+            text-align: center;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .radio-item input:checked + .radio-label {
+            border-color: #8b5cf6;
+            background: #faf5ff;
+            color: #8b5cf6;
+        }
+        .radio-item:last-child input:checked + .radio-label {
+            border-color: #ef4444;
+            background: #fef2f2;
+            color: #ef4444;
+        }
+        
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139,92,246,0.3);
+        }
+        
+        /* Gift Section */
+        .gift-item {
+            background: linear-gradient(135deg, #faf5ff 0%, #fdf2f8 100%);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+        }
+        .gift-bank {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+        .gift-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+        .gift-name {
+            color: #64748b;
+            font-size: 13px;
+        }
+        .gift-copy-btn {
+            display: block;
+            width: 100%;
+            margin-top: 12px;
+            padding: 10px;
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .gift-copy-btn:hover {
+            background: #7c3aed;
+        }
+        
+        /* Info Card */
+        .info-card {
+            background: linear-gradient(135deg, #faf5ff 0%, #fdf2f8 100%);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+        }
+        .info-title {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .info-text {
+            color: #64748b;
+            font-size: 13px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 24px;
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 12px 16px;
+            border-radius: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        .music-btn {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .music-info { display: none; }
+        @media (min-width: 640px) { .music-info { display: block; } }
+        .music-title { font-size: 12px; font-weight: 600; color: #1e293b; }
+        .music-artist { font-size: 11px; color: #64748b; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <div class="nav-brand">
+                <div class="nav-brand-icon">♥</div>
+                <div class="nav-brand-text" id="brand">Sarah & John</div>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link" data-sync-query>Home</a>
+                <a href="detail.html" class="nav-link" data-sync-query>Detail</a>
+                <a href="gallery.html" class="nav-link" data-sync-query>Galeri</a>
+                <a href="rsvp.html" class="nav-btn" data-sync-query>RSVP</a>
+            </div>
+            <button class="mobile-toggle" id="mobile-toggle">
+                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html" data-sync-query>Home</a>
+            <a href="detail.html" data-sync-query>Detail</a>
+            <a href="gallery.html" data-sync-query>Galeri</a>
+            <a href="rsvp.html" data-sync-query>RSVP</a>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+        <p class="hero-label">Konfirmasi</p>
+        <h1 class="hero-title">RSVP</h1>
+        <p class="hero-subtitle">Kehadiran Anda adalah hadiah terindah bagi kami. Mohon konfirmasi kehadiran Anda.</p>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <div class="content-grid">
+            <!-- Form Section -->
+            <div class="card">
+                <h2 class="card-title">Form Kehadiran</h2>
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Nama Lengkap</label>
+                        <input type="text" class="form-input" placeholder="Masukkan nama lengkap" id="input-name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Jumlah Tamu</label>
+                        <select class="form-select">
+                            <option>1 Orang</option>
+                            <option>2 Orang</option>
+                            <option>3 Orang</option>
+                            <option>4 Orang</option>
+                            <option>5+ Orang</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Konfirmasi Kehadiran</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" name="attendance" id="hadir" value="hadir" checked>
+                                <label for="hadir" class="radio-label">✓ Hadir</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="attendance" id="tidak" value="tidak">
+                                <label for="tidak" class="radio-label">✗ Tidak Hadir</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ucapan & Doa</label>
+                        <textarea class="form-textarea" placeholder="Kirimkan ucapan & doa untuk kami..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Kirim Konfirmasi</button>
+                </form>
+            </div>
+
+            <!-- Sidebar -->
+            <div>
+                <!-- Info Card -->
+                <div class="card" style="margin-bottom: 24px;">
+                    <h2 class="card-title">Informasi</h2>
+                    <div class="info-card">
+                        <p class="info-title">Tanggal & Lokasi</p>
+                        <p class="info-text"><span id="info-date">15 Februari 2025</span> • <span id="info-city">Jakarta</span></p>
+                    </div>
+                    <div class="info-card">
+                        <p class="info-title">Catatan</p>
+                        <p class="info-text">Mohon datang tepat waktu agar prosesi berjalan lancar.</p>
+                    </div>
+                </div>
+
+                <!-- Gift Card -->
+                <div class="card">
+                    <h2 class="card-title">Hadiah (Cashless)</h2>
+                    <div class="gift-item">
+                        <p class="gift-bank">Bank BCA</p>
+                        <p class="gift-number">1234567890</p>
+                        <p class="gift-name">a.n. <span id="gift-name-1">Sarah Jennifer</span></p>
+                        <button class="gift-copy-btn" onclick="copyToClipboard('1234567890')">Salin Nomor</button>
+                    </div>
+                    <div class="gift-item">
+                        <p class="gift-bank">Bank Mandiri</p>
+                        <p class="gift-number">0987654321</p>
+                        <p class="gift-name">a.n. <span id="gift-name-2">John Michael</span></p>
+                        <button class="gift-copy-btn" onclick="copyToClipboard('0987654321')">Salin Nomor</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 <span id="footer-couple">Sarah & John</span></p>
+    </footer>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <button class="music-btn" id="music-toggle">
+            <svg id="icon-play" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-pause" width="20" height="20" fill="currentColor" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6zm8-14v14h4V5z"/></svg>
+        </button>
+        <div class="music-info">
+            <p class="music-title">Wedding Song</p>
+            <p class="music-artist">Tiara Andini & Arsy</p>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop preload="auto">
+        <source src="src/music/ytmp3free.cc_tiara-andini-arsy-widianto-lagu-pernikahan-kita-youtubemp3free.org.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="src/app.js"></script>
+    <script>
+        document.getElementById('mobile-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('active');
+        });
+        
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Nomor rekening berhasil disalin: ' + text);
+            }).catch(() => {
+                alert('Gagal menyalin, silakan salin manual: ' + text);
+            });
+        }
+    </script>
+</body>
+</html>
